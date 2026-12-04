@@ -23,6 +23,33 @@ The first milestone is to establish a simple, testable API without committing ea
 - There is no real mailbox connection, browser automation, user authentication, database, or durable queue yet.
 - The workflow-engine contracts are definitions only; they do not execute jobs.
 
+## Decision 002 — Free-tier-first deployment
+
+**Status:** Accepted as a design constraint; no cloud deployment authorised yet
+
+### Choice
+
+- Keep GitHub Pages as a static dashboard preview.
+- Use Google Cloud Run as the leading API hosting candidate, with request-based billing and scale-to-zero.
+- Keep the API, browser worker, database and queue as separate deployable concerns.
+- Use mock data and local development until the API and workflow behaviour are tested.
+- Evaluate persistence and durable queue choices only after the workflow lifecycle is defined.
+
+### Why
+
+The initial operating-cost target is RM0/month. Cloud Run has a published monthly free usage allowance, but free-tier eligibility and charges vary by service, region and usage. The design must therefore minimise always-on resources and avoid adding paid managed services prematurely.
+
+### Constraints
+
+- No always-on VM, minimum Cloud Run instances, paid database, paid queue, load balancer, NAT gateway or paid API without explicit owner approval.
+- Use a dedicated Hanz Automation cloud project, separate from Badminton AI Coach.
+- Set conservative resource limits and maximum instance counts.
+- Review current regional pricing before deployment.
+- Configure billing visibility and appropriate alerts before enabling workloads. Alerts-only budgets do not cap spending; evaluate enforceable spend caps where supported.
+- Any deployment that could incur charges requires an approval summary first.
+
+See [Free-tier and cost-control policy](free-tier-and-cost-control.md).
+
 ### Next decision
 
-Select the persistence and job-queue design before implementing real workflow runs. The choice must support retries, idempotency, audit history, and multi-user access.
+Choose a persistence and queue design only after a mock workflow demonstrates the required job lifecycle, retry, idempotency and audit behaviour.
