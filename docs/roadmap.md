@@ -5,6 +5,7 @@
 - [x] Repository and architecture baseline
 - [x] Initial backend API skeleton and health endpoint
 - [x] Initial workflow and run-state contracts
+- [x] Define free-tier-first cost policy and deployment approval gate
 - [ ] Define user roles: administrator, operator, viewer
 - [ ] Database schema for users, workflows, runs and audit events
 - [ ] Durable job queue and worker lifecycle
@@ -12,6 +13,16 @@
 - [ ] Workflow catalogue and manual trigger
 - [ ] Run status, logs, cancellation and retry
 - [ ] Automated tests and continuous integration
+- [ ] Local end-to-end mock workflow test
+
+## V1 cloud foundation
+
+- [ ] Confirm a dedicated Hanz Automation Google Cloud project, separate from Badminton AI Coach
+- [ ] Review billing account access and current regional pricing
+- [ ] Configure budget notifications and verify whether an enforceable spend cap is available
+- [ ] Deploy API to Cloud Run only after owner approval
+- [ ] Verify scale-to-zero, conservative resource limits and maximum instance count
+- [ ] Verify health endpoint from office network
 
 ## V1 email capability
 
@@ -25,7 +36,8 @@
 
 ## V1 browser capability
 
-- [ ] Isolated cloud browser worker
+- [ ] Isolated cloud browser worker proof of concept
+- [ ] Measure browser runtime, CPU, memory and networking cost
 - [ ] Secure per-workflow browser configuration
 - [ ] Approved sign-in and session lifecycle
 - [ ] Form filling and result capture
@@ -44,6 +56,7 @@
 ## Release principles
 
 - Keep Badminton AI Coach completely separate.
+- Do not deploy billable cloud resources without explicit owner approval.
 - Do not store production passwords, tokens or mailbox contents in source control.
 - Do not deploy unattended access until the access method is authorised.
 - Test retries, duplicate triggers, worker restarts and human handoff before production.
