@@ -27,7 +27,9 @@ A browser session on a cloud worker is not automatically authorised to access a 
 
 ## Team authentication and access control
 
-The initial team portal will use Microsoft Entra ID (work or school accounts) with a single-tenant OpenID Connect sign-in flow. The backend, not the browser, validates the identity and manages the application session. Internal roles (administrator, operator and viewer) are assigned separately; successful sign-in alone does not grant permission to run workflows. See [Microsoft Entra ID Authentication Plan](entra-id-authentication.md).
+The initial team portal will use **application-managed username/password accounts**, with no email address or Microsoft Entra sign-in requirement. Accounts are created by an administrator; there is no public self-registration or email-based password reset. Store passwords using a modern password-hashing algorithm (prefer Argon2id), enforce login throttling, use secure HTTP-only same-site session cookies, protect state-changing requests against CSRF, and enforce roles on every protected API route. Provide an administrator-controlled password reset/revocation process. Never store plaintext passwords.
+
+A non-public URL is not an access-control mechanism. The portal and API must require authentication even if the URL is shared accidentally. GitHub Pages remains a public demo and must not host the real authenticated portal. Microsoft Entra sign-in is deferred; see [Microsoft Entra ID Authentication Plan](entra-id-authentication.md) for the deferred option.
 
 The GitHub Pages dashboard is a public prototype and must not be treated as a protected portal. Real team access requires hosting that enforces authentication on protected pages and API routes. Do not place secrets or tokens in frontend code.
 
