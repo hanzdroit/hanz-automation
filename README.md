@@ -40,9 +40,9 @@ docs/                 Architecture, roadmap and decisions
 - [x] API health endpoint at GET /health
 - [x] Workflow catalogue endpoint at GET /api/v1/workflows
 - [x] Shared workflow and run-state contracts
-- [ ] Automated tests and CI
+- [x] Automated API route tests and CI
 - [ ] Persistent database and durable queue
-- [ ] Authentication and team roles
+- [ ] Administrator-provisioned username/password authentication and team roles (no email/Entra dependency)
 - [ ] Frontend portal
 
 The Crown workflow is currently listed as planned and cannot be triggered yet. No production mailbox or quotation website is connected.
@@ -79,4 +79,6 @@ Set the PORT environment variable to use a different port.
 - Credentials and tokens belong in a managed secrets store, never in Git.
 - Keep mailbox content and attachments out of logs by default.
 
-See [Architecture](docs/architecture.md), [Roadmap](docs/roadmap.md), [Security principles](docs/security-principles.md), [Technology decisions](docs/technology-decisions.md), [Microsoft Entra ID authentication plan](docs/entra-id-authentication.md), and the [Free-tier and cost-control policy](docs/free-tier-and-cost-control.md).
+Initial portal access will use administrator-provisioned username/password accounts; email-based registration and Microsoft Entra sign-in are not required for V1. The GitHub Pages dashboard is a public demo only and must not contain private team data or be treated as a protected portal.
+
+See [Architecture](docs/architecture.md), [Roadmap](docs/roadmap.md), [Security principles](docs/security-principles.md), [Technology decisions](docs/technology-decisions.md), [Deferred Microsoft Entra authentication option](docs/entra-id-authentication.md), and the [Free-tier and cost-control policy](docs/free-tier-and-cost-control.md).
