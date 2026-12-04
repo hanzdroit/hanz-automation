@@ -25,6 +25,12 @@ Evaluate connectors in this order:
 
 A browser session on a cloud worker is not automatically authorised to access a company mailbox. Do not copy cookies, refresh tokens, passwords or authentication state from a company laptop or managed phone. Any unattended browser sign-in must be explicitly permitted and securely provisioned.
 
+## Team authentication and access control
+
+The initial team portal will use Microsoft Entra ID (work or school accounts) with a single-tenant OpenID Connect sign-in flow. The backend, not the browser, validates the identity and manages the application session. Internal roles (administrator, operator and viewer) are assigned separately; successful sign-in alone does not grant permission to run workflows. See [Microsoft Entra ID Authentication Plan](entra-id-authentication.md).
+
+The GitHub Pages dashboard is a public prototype and must not be treated as a protected portal. Real team access requires hosting that enforces authentication on protected pages and API routes. Do not place secrets or tokens in frontend code.
+
 ## Workflow execution model
 
 1. A scheduled/event trigger or authorised user creates a run.
