@@ -21,15 +21,6 @@ A cloud-first, multi-user workflow automation platform designed to run independe
 5. Complete permitted form actions and record the outcome.
 6. Pause for an authorised human when a protected verification step is required.
 
-## Architecture principles
-
-- Cloud-first: no dependency on a team member's personal laptop or open browser.
-- Connector-independent: workflows should not depend on one email access method.
-- Security-first: use approved OAuth/API access or other explicitly authorised integration methods. Never copy browser cookies, session tokens or Work Profile credentials into the service.
-- Human-in-the-loop: do not bypass CAPTCHA, MFA, access controls or anti-bot protections.
-- Auditable: record who triggered a workflow, what ran, and its outcome.
-- Secret-safe: credentials and tokens belong in a managed secrets store, never in Git.
-
 ## Repository layout
 
 ```text
@@ -41,8 +32,51 @@ browser-automation/   Cloud browser workers
 docs/                 Architecture, roadmap and decisions
 ```
 
-## Development status
+## Current development status
 
-This repository currently contains the project foundation and design documents. No production integrations or credentials are configured yet.
+**Milestone 1 — API foundation**
 
-See [Architecture](docs/architecture.md), [Roadmap](docs/roadmap.md), and [Security principles](docs/security-principles.md).
+- [x] Initial TypeScript backend structure
+- [x] API health endpoint at GET /health
+- [x] Workflow catalogue endpoint at GET /api/v1/workflows
+- [x] Shared workflow and run-state contracts
+- [ ] Automated tests and CI
+- [ ] Persistent database and durable queue
+- [ ] Authentication and team roles
+- [ ] Frontend portal
+
+The Crown workflow is currently listed as planned and cannot be triggered yet. No production mailbox or quotation website is connected.
+
+## Run the API locally
+
+Requirements: Node.js 22 or newer and npm.
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+The API listens on port 3000 by default.
+
+- Health: http://localhost:3000/health
+- Workflow catalogue: http://localhost:3000/api/v1/workflows
+
+To create a production build:
+
+```bash
+npm run build
+npm start
+```
+
+Set the PORT environment variable to use a different port.
+
+## Security principles
+
+- Use approved OAuth/API access or other explicitly authorised integration methods.
+- Never copy browser cookies, session tokens or Work Profile credentials into the service.
+- Do not bypass CAPTCHA, MFA, access controls or anti-bot protections.
+- Credentials and tokens belong in a managed secrets store, never in Git.
+- Keep mailbox content and attachments out of logs by default.
+
+See [Architecture](docs/architecture.md), [Roadmap](docs/roadmap.md), [Security principles](docs/security-principles.md), and [Technology decisions](docs/technology-decisions.md).
