@@ -6,13 +6,18 @@
 - [x] Initial backend API skeleton and health endpoint
 - [x] Initial workflow and run-state contracts
 - [x] Define free-tier-first cost policy and deployment approval gate
-- [ ] Define user roles: administrator, operator, viewer
+- [x] Define initial user roles: administrator, operator, viewer
+- [x] Select Microsoft Entra ID single-tenant sign-in as the initial identity-provider direction
+- [ ] Confirm organisation tenant and app-registration owner
+- [ ] Register Entra web application and configure approved redirect URI
+- [ ] Implement backend OIDC callback, secure session and role enforcement
+- [ ] Move the public GitHub Pages prototype to an authenticated hosting boundary before real team access
 - [ ] Database schema for users, workflows, runs and audit events
 - [ ] Durable job queue and worker lifecycle
 - [ ] Team portal shell
 - [ ] Workflow catalogue and manual trigger
 - [ ] Run status, logs, cancellation and retry
-- [ ] Automated tests and continuous integration
+- [x] Automated API route tests and continuous integration
 - [ ] Local end-to-end mock workflow test
 
 ## V1 cloud foundation
