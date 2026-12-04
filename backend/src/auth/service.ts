@@ -8,10 +8,8 @@ export class AuthService {
  constructor(private readonly repository:AuthRepository){}
  async bootstrapAdministrator(username:string,password:string){
   const name=normalizeUsername(username);validateNewPassword(password);
-  if(await this.repository.countUsers()!==0)throw new Error("bootstrap_already_completed");
   const user:AuthUser={id:randomUUID(),username:name,passwordHash:await hashPassword(password),role:"administrator",isActive:true};
-  await this.repository.createUser(user);
-  if(await this.repository.countUsers()!==1)throw new Error("bootstrap_race_detected");
+  if(!(await this.repository.createFirstAdministrator(user)))throw new Error("bootstrap_already_completed");
  }
  async createUser(username:string,password:string,role:UserRole){
   const name=normalizeUsername(username);validateNewPassword(password);
@@ -30,6 +28,13 @@ export class AuthService {
  listUsers(){return this.repository.listUsers()}
  async updateUser(id:string,c:{role?:UserRole;isActive?:boolean;password?:string}){
   if(c.password)validateNewPassword(c.password);
+  if(c.role!==undefined||c.isActive===false){
+   const target=await this.repository.findUserById(id);
+   if(target?.role==="administrator"&&target.isActive){
+    const admins=(await this.repository.listUsers()).filter(u=>u.role==="administrator"&&u.isActive);
+    if(admins.length<=1&&(c.role!==undefined&&c.role!=="administrator"||c.isActive===false))throw new Error("last_active_administrator");
+   }
+  }
   const passwordHash=c.password?await hashPassword(c.password):undefined;
   const ok=await this.repository.updateUser(id,{role:c.role,isActive:c.isActive,passwordHash});
   if(ok&&(c.isActive===false||c.password))await this.repository.deleteSessionsForUser(id);
