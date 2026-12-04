@@ -79,4 +79,4 @@ Set the PORT environment variable to use a different port.
 - Credentials and tokens belong in a managed secrets store, never in Git.
 - Keep mailbox content and attachments out of logs by default.
 
-See [Architecture](docs/architecture.md), [Roadmap](docs/roadmap.md), [Security principles](docs/security-principles.md), [Technology decisions](docs/technology-decisions.md), and the [Free-tier and cost-control policy](docs/free-tier-and-cost-control.md).
+See [Architecture](docs/architecture.md), [Roadmap](docs/roadmap.md), [Security principles](docs/security-principles.md), [Technology decisions](docs/technology-decisions.md), [Microsoft Entra ID authentication plan](docs/entra-id-authentication.md), and the [Free-tier and cost-control policy](docs/free-tier-and-cost-control.md).
