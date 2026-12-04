@@ -25,7 +25,7 @@ test("GET /health returns an OK health payload", async () => {
     assert.equal(response.status, 200);
     assert.equal(body.status, "ok");
     assert.equal(body.service, "hanz-automation-api");
-    assert.match(body.timestamp, /^\\d{4}-\\d{2}-\\d{2}T/);
+    assert.match(body.timestamp, /^\d{4}-\d{2}-\d{2}T/);
   });
 });
 
