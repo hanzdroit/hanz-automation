@@ -1,8 +1,8 @@
 import {createServer,type IncomingMessage,type ServerResponse} from "node:http";
 import type {AuthService} from "./auth/service.js";
-import {SESSION_COOKIE_NAME,buildSessionCookie,buildExpiredSessionCookie,digestSessionToken} from "./auth/session.js";
+import {SESSION_COOKIE_NAME,buildSessionCookie,buildExpiredSessionCookie} from "./auth/session.js";
 import {hasPermission,isUserRole} from "./auth/roles.js";
-import {normalizeUsername,SESSION_TTL_SECONDS} from "./auth/service.js";
+import {SESSION_TTL_SECONDS} from "./auth/service.js";
 import type {AuthRepository} from "./auth/repository.js";
 
 const API_VERSION="0.1.0";
