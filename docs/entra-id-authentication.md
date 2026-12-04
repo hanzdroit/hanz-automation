@@ -47,7 +47,7 @@ The exact redirect URI and hosting configuration are intentionally not set yet b
 
 ## Information needed before live configuration
 
-- Confirm that all initial users belong to one Microsoft Entra tenant.
+- **Confirmed:** initial users will belong to the same Microsoft 365 organisation / Microsoft Entra tenant.
 - Identify the authorised person/team who can register the application and grant required consent.
 - Select an authenticated hosting option for the portal and backend, consistent with the RM0/month target and explicit cost approval.
 
