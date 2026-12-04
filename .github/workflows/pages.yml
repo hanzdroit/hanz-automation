@@ -30,6 +30,7 @@ jobs:
         with:
           enablement: true
 
+      # Each fresh workflow run gets its own clean artifact namespace.
       - name: Upload frontend only
         uses: actions/upload-pages-artifact@v3
         with:
