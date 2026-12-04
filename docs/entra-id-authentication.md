@@ -1,10 +1,10 @@
-# Microsoft Entra ID Authentication Plan
+# Deferred Option: Microsoft Entra ID Authentication
 
-## Decision
+## Status
 
-Use Microsoft Entra ID (work or school accounts) as the identity provider for the Hanz Automation team portal.
+**Deferred — not part of the initial login implementation.** The user cannot access App registrations in the company tenant and prefers not to involve company IT for basic portal access. The initial portal will therefore use administrator-provisioned application accounts with username/password authentication. No email address or Microsoft Entra sign-in is required.
 
-**Initial scope:** single-tenant sign-in for members of the organisation that owns the Crown quotation workflow. Do not allow personal Microsoft accounts or arbitrary external tenants by default.
+Revisit Entra only if organisation-managed single sign-on or direct Microsoft 365 mailbox integration becomes necessary and an approved registration/consent path is available.
 
 ## Important deployment boundary
 
@@ -45,11 +45,11 @@ An organisation-authorised Entra administrator or app-registration owner must:
 
 The exact redirect URI and hosting configuration are intentionally not set yet because the production hosting target has not been approved.
 
-## Information needed before live configuration
+## Revisit conditions
 
-- **Confirmed:** initial users will belong to the same Microsoft 365 organisation / Microsoft Entra tenant.
-- Identify the authorised person/team who can register the application and grant required consent.
-- Select an authenticated hosting option for the portal and backend, consistent with the RM0/month target and explicit cost approval.
+- The team requests organisation-managed single sign-on.
+- An approved app-registration and consent path is available.
+- A hosting target and exact callback URI have been selected.
 
 ## Security and privacy requirements
 
@@ -64,4 +64,4 @@ The exact redirect URI and hosting configuration are intentionally not set yet b
 
 ## Current status
 
-Planning only. No Entra application has been registered, no credentials have been created, and no real authentication is active. The existing GitHub Pages dashboard remains a public demo.
+No Entra application has been registered and no Entra credentials exist. This integration is deferred. The GitHub Pages dashboard remains a public demo; it is not suitable for private team data or authenticated production use.
