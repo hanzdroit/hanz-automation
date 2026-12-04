@@ -7,11 +7,12 @@
 - [x] Initial workflow and run-state contracts
 - [x] Define free-tier-first cost policy and deployment approval gate
 - [x] Define initial user roles: administrator, operator, viewer
-- [x] Select Microsoft Entra ID single-tenant sign-in as the initial identity-provider direction
-- [ ] Confirm organisation tenant and app-registration owner
-- [ ] Register Entra web application and configure approved redirect URI
-- [ ] Implement backend OIDC callback, secure session and role enforcement
+- [x] Choose application-managed username/password login for the initial portal (no email or Entra dependency)
+- [ ] Implement administrator-provisioned accounts; no public self-registration
+- [ ] Implement secure password hashing, login throttling, session cookies, CSRF protection and role enforcement
+- [ ] Implement administrator password reset, account disablement and session revocation
 - [ ] Move the public GitHub Pages prototype to an authenticated hosting boundary before real team access
+- [ ] Keep Microsoft Entra sign-in as a deferred optional integration, only if needed later
 - [ ] Database schema for users, workflows, runs and audit events
 - [ ] Durable job queue and worker lifecycle
 - [ ] Team portal shell
