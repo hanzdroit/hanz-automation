@@ -2,14 +2,16 @@
 
 ## V1 foundation
 
-- [ ] Repository and architecture baseline
+- [x] Repository and architecture baseline
+- [x] Initial backend API skeleton and health endpoint
+- [x] Initial workflow and run-state contracts
 - [ ] Define user roles: administrator, operator, viewer
-- [ ] Backend API skeleton and health endpoint
 - [ ] Database schema for users, workflows, runs and audit events
 - [ ] Durable job queue and worker lifecycle
 - [ ] Team portal shell
 - [ ] Workflow catalogue and manual trigger
 - [ ] Run status, logs, cancellation and retry
+- [ ] Automated tests and continuous integration
 
 ## V1 email capability
 
