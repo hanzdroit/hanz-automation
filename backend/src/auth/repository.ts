@@ -6,6 +6,7 @@ export interface AuthRepository {
  findUserById(id:string):Promise<AuthUser|null>;
  countUsers():Promise<number>;
  createUser(user:AuthUser):Promise<void>;
+ createFirstAdministrator(user:AuthUser):Promise<boolean>;
  listUsers():Promise<Array<Omit<AuthUser,"passwordHash">>>;
  updateUser(id:string,changes:{role?:UserRole;isActive?:boolean;passwordHash?:string}):Promise<boolean>;
  createSession(session:AuthSession):Promise<void>;
