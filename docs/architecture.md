@@ -19,7 +19,7 @@ Provide a shared automation service that continues running when any individual u
 
 Evaluate connectors in this order:
 
-- **Microsoft Graph with approved OAuth permissions** — preferred for reliable background monitoring and mailbox access.
+- **Microsoft Graph with approved delegated OAuth permissions** — preferred for reliable background monitoring of the signed-in user's mailbox. The initial permission target is read-only `Mail.Read`; do not request tenant-wide application access for the first workflow.
 - **An organisation-approved forwarding or notification route** — alternative if Graph access is unavailable.
 - **Manual message/attachment submission** — fallback for development and workflows where automated mailbox access is not authorised.
 
@@ -32,6 +32,10 @@ The initial team portal will use **application-managed username/password account
 A non-public URL is not an access-control mechanism. The portal and API must require authentication even if the URL is shared accidentally. GitHub Pages remains a public demo and must not host the real authenticated portal. Microsoft Entra sign-in is deferred; see [Microsoft Entra ID Authentication Plan](entra-id-authentication.md) for the deferred option.
 
 The GitHub Pages dashboard is a public prototype and must not be treated as a protected portal. Real team access requires hosting that enforces authentication on protected pages and API routes. Do not place secrets or tokens in frontend code.
+
+## Outlook mailbox monitoring
+
+The dashboard will show mailbox connection and monitoring status. The planned connector uses server-side OAuth authorisation-code flow with PKCE, Microsoft Graph change notifications, subscription renewal and delta synchronisation for recovery. Webhook notifications enqueue work; the worker fetches the message from Graph, applies Crown enquiry filters and creates an idempotent review job. Message bodies and attachments are retrieved only for likely matches and are not retained beyond the approved processing window. See [Microsoft Graph mailbox integration plan](microsoft-graph-mailbox-integration.md).
 
 ## Workflow execution model
 

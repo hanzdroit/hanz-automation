@@ -32,10 +32,10 @@
 
 ## V1 email capability
 
-- [ ] Define provider-neutral email connector interface
+- [x] Define provider-neutral email connector interface
 - [ ] Implement local/mock email connector for development
-- [ ] Assess Microsoft Graph delegated/application permission options
-- [ ] Validate organisation-approved authentication path
+- [x] Assess Microsoft Graph delegated/application permission options
+- [ ] Validate organisation-approved authentication path (requires Microsoft 365 tenant policy confirmation)
 - [ ] Search by sender, subject, received date and unread status
 - [ ] Read message body and permitted attachments
 - [ ] Automatic event/polling trigger with duplicate protection

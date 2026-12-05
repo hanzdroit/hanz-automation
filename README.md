@@ -34,16 +34,20 @@ docs/                 Architecture, roadmap and decisions
 
 ## Current development status
 
-**Milestone 1 — API foundation**
+**Milestone 1 — Authentication foundation (development branch)**
 
-- [x] Initial TypeScript backend structure
-- [x] API health endpoint at GET /health
-- [x] Workflow catalogue endpoint at GET /api/v1/workflows
-- [x] Shared workflow and run-state contracts
-- [x] Automated API route tests and CI
-- [ ] Persistent database and durable queue
-- [ ] Administrator-provisioned username/password authentication and team roles (no email/Entra dependency)
-- [ ] Frontend portal
+- [x] TypeScript backend and API health endpoint
+- [x] PostgreSQL-backed user and session repository
+- [x] Administrator-provisioned username/password login (no email/Entra dependency)
+- [x] Administrator, Operator and Viewer roles
+- [x] Protected workflow catalogue and administrator user-management APIs
+- [x] Login-first portal UI with administrator team-management screen
+- [x] Automated API tests and CI
+- [ ] Persistent database provisioning and migration execution
+- [ ] Login rate limiting, audit history and production proxy/origin hardening
+- [ ] Same-origin production hosting for the portal and API
+- [ ] Persistent PostgreSQL integration tests and production security review
+- [ ] Durable job queue and workflow execution
 
 The Crown workflow is currently listed as planned and cannot be triggered yet. No production mailbox or quotation website is connected.
 
@@ -57,10 +61,12 @@ npm install
 npm run dev
 ```
 
-The API listens on port 3000 by default.
+The API listens on port 3000 by default. The login-first portal is in `frontend/index.html`; it expects the API to be available at the same origin under `/api/v1`. A production host must route the portal and API through one HTTPS origin so HttpOnly session cookies and same-origin protections work correctly.
 
 - Health: http://localhost:3000/health
-- Workflow catalogue: http://localhost:3000/api/v1/workflows
+- Workflow catalogue: http://localhost:3000/api/v1/workflows (requires an authenticated session once auth is configured)
+
+The static GitHub Pages site is a public demo and is not a production login host. Do not enter real credentials there. The API does not yet serve the frontend or have a production same-origin host configured.
 
 To create a production build:
 

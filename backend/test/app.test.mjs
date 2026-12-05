@@ -29,15 +29,13 @@ test("GET /health returns an OK health payload", async () => {
   });
 });
 
-test("GET /api/v1/workflows returns the planned Crown workflow", async () => {
+test("GET /api/v1/workflows is unavailable until authentication is configured", async () => {
   await withServer(async (baseUrl) => {
     const response = await fetch(`${baseUrl}/api/v1/workflows`);
     const body = await response.json();
 
-    assert.equal(response.status, 200);
-    assert.equal(body.total, 1);
-    assert.equal(body.items[0].id, "crown-quotation");
-    assert.deepEqual(body.items[0].triggers, ["manual", "automatic"]);
+    assert.equal(response.status, 503);
+    assert.equal(body.error, "authentication_not_configured");
   });
 });
 
